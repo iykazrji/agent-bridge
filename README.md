@@ -24,10 +24,10 @@ The bridge runs whichever `codex` and `claude` come first on the PATH it inherit
 
 ```sh
 #!/bin/sh
-exec /path/to/node24/bin/node /path/to/node24/lib/node_modules/@openai/codex/bin/codex.js "$@"
+exec "/path/to/node24/bin/node" "/path/to/node24/lib/node_modules/@openai/codex/bin/codex.js" "$@"
 ```
 
-A shell function or alias named `codex` doesn't help, because workers start without your interactive shell. Run `doctor` again to confirm the version.
+Make it executable (`chmod +x ~/.local/bin/codex`), or PATH lookup skips it. Put its folder on PATH as an absolute path: workers start in the task's repository, so a relative entry such as `.local/bin` finds a different file there, or none. A shell function or alias named `codex` doesn't help either, because workers start without your interactive shell. Run `doctor` again to confirm the version.
 
 There are no runtime npm dependencies. For development:
 
