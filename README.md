@@ -20,6 +20,15 @@ node src/cli.ts --help
 
 If you don't use nvm, select Node 24.10+ with your version manager. `node --version` must report the selected version; this machine also has an older system Node installation.
 
+The bridge runs whichever `codex` and `claude` come first on the PATH it inherits, and `doctor` reports their versions. With several Node versions installed, each can carry its own global Codex, so the one that wins can change with the active Node. If `doctor` shows the wrong Codex, put a small wrapper early on PATH (for example `~/.local/bin/codex`) that runs the Codex you want with the Node it was installed under:
+
+```sh
+#!/bin/sh
+exec /path/to/node24/bin/node /path/to/node24/lib/node_modules/@openai/codex/bin/codex.js "$@"
+```
+
+A shell function or alias named `codex` doesn't help, because workers start without your interactive shell. Run `doctor` again to confirm the version.
+
 There are no runtime npm dependencies. For development:
 
 ```sh
